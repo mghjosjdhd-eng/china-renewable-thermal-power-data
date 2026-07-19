@@ -44,3 +44,15 @@
 - 《中国统计年鉴》逐年表 3-9 与分地区年末人口表：GDP、第二产业增加值、年末常住人口及其派生控制变量。
 
 具体表名、年份覆盖和单位换算见 `data/data_dictionary.md`、`data/processed/source_manifest.csv` 与各质量检查文件。受版权保护的原始年鉴不公开上传；公开的是处理后数据、脚本和可审计的来源说明。
+
+## Cross-provincial electricity-transfer audit (2026-07-19)
+
+`data/crossprov_electricity/` and `outputs/crossprov_electricity/` contain a separate, source-audited supplement for provincial electricity imports and exports. It does **not** upload copyrighted yearbooks or downloaded original tables.
+
+- `free_crossprov_electricity_raw_verified.csv`: 29 complete, internally reconciled province-year observations for Jilin, Fujian, Tianjin, Chongqing, Shanghai and Sichuan. Values use 100 million kWh; exports are signed negative and `net import = import + export`.
+- `free_crossprov_electricity_partial_verified.csv`: observations that are official but cannot enter the main panel: Jiangxi has import only, and Hainan combines other-province and foreign/external-system imports.
+- `free_crossprov_electricity_candidate_secondary.csv`: Shandong candidate values, intentionally held outside the verified sample pending direct official-file validation.
+- `free_crossprov_source_registry.csv`: coverage and availability notes for all 31 provincial-level regions.
+- `outputs/crossprov_electricity/free_crossprov_electricity_data_v1.xlsx`: review workbook with raw, merge-ready, partial, candidate and source-registry sheets.
+
+This supplement is suitable for a transparent mechanism or matched-subsample robustness exercise. It is not a complete national provincial electricity-flow panel and must not be used to infer unobserved transfers from balance residuals or to fill blank fields with zero.
