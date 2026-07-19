@@ -1,0 +1,5 @@
+﻿province,year,variable,total_generation_100m_kwh,previous_value,yoy_change_percent,review_reason,thermal_generation_100m_kwh,wind_generation_100m_kwh,solar_generation_100m_kwh,social_electricity_use_100m_kwh
+海南,2020,total_generation_100m_kwh,346.0,346.0,0.0,"Adjacent annual values are identical; this is a review flag, not an automatic error.",,,,
+重庆,2019,total_generation_100m_kwh,812.0,812.0,0.0,"Adjacent annual values are identical; this is a review flag, not an automatic error.",,,,
+西藏,2021,wind_generation_100m_kwh,,0.14,0.0,"Adjacent annual values are identical; this is a review flag, not an automatic error.",,0.14,,
+贵州,2022,social_electricity_use_100m_kwh,,1743.0,0.0,"Adjacent annual values are identical; this is a review flag, not an automatic error.",,,,1743.0

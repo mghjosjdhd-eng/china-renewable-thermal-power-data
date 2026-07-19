@@ -1,0 +1,35 @@
+﻿dataset,check,status,severity_if_failed,affected_records,detail
+main_panel,expected row count,PASS,Critical,0,Expected 31 provinces × 8 years (2017-2024).
+main_panel,province-year key uniqueness,PASS,Critical,0,Each province-year key must occur once.
+main_panel,standard province coverage 2017,PASS,Critical,0,Missing=[]; unexpected=[]
+main_panel,standard province coverage 2018,PASS,Critical,0,Missing=[]; unexpected=[]
+main_panel,standard province coverage 2019,PASS,Critical,0,Missing=[]; unexpected=[]
+main_panel,standard province coverage 2020,PASS,Critical,0,Missing=[]; unexpected=[]
+main_panel,standard province coverage 2021,PASS,Critical,0,Missing=[]; unexpected=[]
+main_panel,standard province coverage 2022,PASS,Critical,0,Missing=[]; unexpected=[]
+main_panel,standard province coverage 2023,PASS,Critical,0,Missing=[]; unexpected=[]
+main_panel,standard province coverage 2024,PASS,Critical,0,Missing=[]; unexpected=[]
+main_panel,non-negative total_generation_100m_kwh,PASS,High,0,Generation and electricity-use quantities cannot be negative.
+main_panel,non-negative thermal_generation_100m_kwh,PASS,High,0,Generation and electricity-use quantities cannot be negative.
+main_panel,non-negative wind_generation_100m_kwh,PASS,High,0,Generation and electricity-use quantities cannot be negative.
+main_panel,non-negative solar_generation_100m_kwh,PASS,High,0,Generation and electricity-use quantities cannot be negative.
+main_panel,non-negative social_electricity_use_100m_kwh,PASS,High,0,Generation and electricity-use quantities cannot be negative.
+main_panel,thermal generation does not exceed total generation,PASS,High,0,Thermal generation must not exceed total generation.
+main_panel,"thermal share lies in [0,1]",PASS,High,0,Thermal-generation share is a bounded ratio.
+main_panel,wind+solar arithmetic,PASS,High,0,Wind-solar total must equal wind plus solar to the published 0.01 unit precision.
+main_panel,thermal-share arithmetic,PASS,High,0,Thermal share must reconcile to thermal/total generation.
+official_economic_panel,expected row count,PASS,Critical,0,Expected 31 provinces × 7 years (2017-2023).
+official_economic_panel,province-year key uniqueness,PASS,Critical,0,Each province-year key must occur once.
+official_economic_panel,standard province coverage 2017,PASS,Critical,0,Missing=[]; unexpected=[]
+official_economic_panel,standard province coverage 2018,PASS,Critical,0,Missing=[]; unexpected=[]
+official_economic_panel,standard province coverage 2019,PASS,Critical,0,Missing=[]; unexpected=[]
+official_economic_panel,standard province coverage 2020,PASS,Critical,0,Missing=[]; unexpected=[]
+official_economic_panel,standard province coverage 2021,PASS,Critical,0,Missing=[]; unexpected=[]
+official_economic_panel,standard province coverage 2022,PASS,Critical,0,Missing=[]; unexpected=[]
+official_economic_panel,standard province coverage 2023,PASS,Critical,0,Missing=[]; unexpected=[]
+official_economic_panel,positive and complete gdp,PASS,High,0,Core economic controls must be positive and non-missing.
+official_economic_panel,positive and complete secondary_industry_value_added,PASS,High,0,Core economic controls must be positive and non-missing.
+official_economic_panel,positive and complete resident_population,PASS,High,0,Core economic controls must be positive and non-missing.
+official_economic_panel,secondary industry does not exceed GDP,PASS,High,0,Second-industry value added must not exceed GDP.
+official_economic_panel,secondary-share arithmetic,PASS,High,0,Secondary-industry share must reconcile to its numerator and denominator within six-decimal published precision.
+official_economic_panel,GDP-per-resident arithmetic,PASS,High,0,GDP per resident must reconcile to GDP/population within six-decimal published precision.

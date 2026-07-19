@@ -194,8 +194,8 @@ def build_panel(index: dict[int, dict[str, dict[str, object]]]) -> tuple[list[di
                 "gdp": gdp,
                 "secondary_industry_value_added": secondary,
                 "resident_population": population,
-                "secondary_industry_share": None if gdp in (None, 0) or secondary is None else secondary / gdp,
-                "gdp_per_resident": None if gdp in (None, 0) or population in (None, 0) else gdp / population,
+                "secondary_industry_share": None if gdp in (None, 0) or secondary is None else round(secondary / gdp, 6),
+                "gdp_per_resident": None if gdp in (None, 0) or population in (None, 0) else round(gdp / population, 6),
                 "gdp_source": f"ChinaStatisticalYearbook{data_year + 1}_Table3_9",
                 "population_source": f"ChinaStatisticalYearbook{data_year + 1}_Table{index[data_year]['population']['table']}",
             }

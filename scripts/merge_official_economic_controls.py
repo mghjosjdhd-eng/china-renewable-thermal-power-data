@@ -52,6 +52,10 @@ def main() -> None:
             "secondary_industry_share", "gdp_per_resident", "gdp_source", "population_source",
         ):
             output[field] = control[field]
+        # Preserve published source precision while preventing binary floating
+        # point artefacts in user-facing CSVs.
+        for field in ("secondary_industry_share", "gdp_per_resident"):
+            output[field] = round(float(output[field]), 6)
         output["economic_control_vintage"] = "official_annual_yearbook"
         combined.append(output)
 

@@ -1,0 +1,13 @@
+﻿variable,n,iqr_lower_bound,iqr_upper_bound,iqr_outlier_count,z_score_gt_3_count
+total_generation_100m_kwh,217,-2679.0,7257.0,1,0
+thermal_generation_100m_kwh,217,-2204.2299999999996,5584.889999999999,1,0
+wind_generation_100m_kwh,216,-231.00999999999996,506.92999999999995,17,3
+solar_generation_100m_kwh,217,-154.02,311.34000000000003,6,4
+wind_solar_generation_100m_kwh,216,-337.57874999999996,772.27125,14,5
+thermal_generation_share,217,0.17307249999999996,1.2402685,26,0
+social_electricity_use_100m_kwh,217,-1789.0,6139.0,17,1
+gdp,217,-26678.524999999998,86317.67499999999,15,5
+secondary_industry_value_added,217,-12477.645000000004,35271.115000000005,15,6
+resident_population,217,-3323.5,12112.5,4,0
+secondary_industry_share,217,0.234297,0.553801,14,3
+gdp_per_resident,217,-0.0773905000000008,13.811677500000002,13,5

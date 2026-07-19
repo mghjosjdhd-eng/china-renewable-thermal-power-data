@@ -191,8 +191,11 @@ def check_main_panel() -> None:
         if not numeric_equal(row["social_electricity_use_100m_kwh"], expected_demand):
             differences.append(f"{key} social_electricity_use_100m_kwh differs")
         wind, solar, thermal, total = (row[field] for field in ["wind_generation_100m_kwh", "solar_generation_100m_kwh", "thermal_generation_100m_kwh", "total_generation_100m_kwh"])
-        expected_wind_solar = "" if wind == "" or solar == "" else float(wind) + float(solar)
-        expected_share = "" if thermal == "" or total in ("", "0") else float(thermal) / float(total)
+        # The published panel intentionally rounds these derived fields to
+        # auditable display precision (0.01 for generation, six decimals for
+        # the share), rather than exposing binary floating-point artefacts.
+        expected_wind_solar = "" if wind == "" or solar == "" else round(float(wind) + float(solar), 2)
+        expected_share = "" if thermal == "" or total in ("", "0") else round(float(thermal) / float(total), 6)
         if not numeric_equal(row["wind_solar_generation_100m_kwh"], expected_wind_solar):
             differences.append(f"{key} wind_solar_generation_100m_kwh arithmetic differs")
         if not numeric_equal(row["thermal_generation_share"], expected_share):
@@ -213,7 +216,7 @@ def check_workbook() -> None:
     error_cells = [cell.coordinate for sheet in values_book.worksheets for row in sheet.iter_rows() for cell in row if isinstance(cell.value, str) and cell.value.startswith("#")]
 
     checks = [
-        ("回归样本_2017_2023", PROCESSED / "province_power_economic_panel_2017_2023.csv"),
+        ("回归样本_2017_2023", PROCESSED / "province_power_official_economic_panel_2017_2023.csv"),
         ("描述性样本_2017_2024", PROCESSED / "province_power_main_panel_2017_2024.csv"),
     ]
     differences: list[str] = []

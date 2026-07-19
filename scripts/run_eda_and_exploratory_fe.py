@@ -1,4 +1,10 @@
-"""Run transparent data checks and a non-causal fixed-effects diagnostic model."""
+"""Run transparent checks and a non-causal FE diagnostic on official controls.
+
+This is retained as a lightweight diagnostic companion to
+``run_official_baseline_analysis.py``.  Both scripts deliberately use the
+official annual-yearbook economic-control panel.  The older compiled-control
+panel is historical only and must not be used for formal estimates.
+"""
 
 from __future__ import annotations
 
@@ -10,7 +16,7 @@ import pandas as pd
 import statsmodels.formula.api as smf
 
 ROOT = Path(os.environ["PROJECT_ROOT"])
-DATA = ROOT / "data" / "processed" / "province_power_economic_panel_2017_2023.csv"
+DATA = ROOT / "data" / "processed" / "province_power_official_economic_panel_2017_2023.csv"
 OUT = ROOT / "data" / "processed"
 
 CORE = [

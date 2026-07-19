@@ -1,9 +1,15 @@
-"""Merge the main electricity panel with comparable 2017-2023 economic controls."""
+"""Build the legacy compiled-control panel (historical comparison only).
+
+For formal analysis use ``merge_official_economic_controls.py`` and
+``province_power_official_economic_panel_2017_2023.csv``.  This script is
+kept only to reproduce the earlier compiled-data version for reconciliation.
+"""
 
 from __future__ import annotations
 
 import csv
 import os
+import warnings
 from pathlib import Path
 
 ROOT = Path(os.environ["PROJECT_ROOT"])
@@ -16,6 +22,11 @@ def read(name: str) -> list[dict[str, str]]:
 
 
 def main() -> None:
+    warnings.warn(
+        "This creates a legacy mixed-source comparison panel. Use the official "
+        "annual-yearbook panel for formal analysis.",
+        stacklevel=2,
+    )
     electricity = [r for r in read("province_power_main_panel_2017_2024.csv") if int(r["year"]) <= 2023]
     controls = {(r["province"], r["year"]): r for r in read("economic_controls_2017_2023.csv")}
     fields = list(electricity[0]) + [

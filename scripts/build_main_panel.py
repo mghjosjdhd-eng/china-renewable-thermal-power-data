@@ -19,6 +19,11 @@ def number(value: str | None) -> float | None:
     return None if value in (None, "") else float(value)
 
 
+def display_number(value: float | None, digits: int = 2) -> float | None:
+    """Keep published precision and prevent binary floating-point artefacts."""
+    return None if value is None else round(value, digits)
+
+
 def main() -> None:
     generation = read_csv("generation_panel_2016_2023.csv")
     old_power = read_csv("power_panel_2016_2020.csv")
@@ -37,11 +42,11 @@ def main() -> None:
             continue
         province = source["province"]
         old = old_by_key.get((province, year), {})
-        thermal = number(source["thermal_generation_100m_kwh"])
-        total = number(source["total_generation_100m_kwh"])
-        wind = number(source["wind_generation_100m_kwh"])
-        solar = number(source["solar_generation_100m_kwh"])
-        demand = number(old.get("social_electricity_use_100m_kwh")) if year <= 2020 else None
+        thermal = display_number(number(source["thermal_generation_100m_kwh"]))
+        total = display_number(number(source["total_generation_100m_kwh"]))
+        wind = display_number(number(source["wind_generation_100m_kwh"]))
+        solar = display_number(number(source["solar_generation_100m_kwh"]))
+        demand = display_number(number(old.get("social_electricity_use_100m_kwh"))) if year <= 2020 else None
         rows.append(
             {
                 "province": province,
@@ -50,8 +55,8 @@ def main() -> None:
                 "thermal_generation_100m_kwh": thermal,
                 "wind_generation_100m_kwh": wind,
                 "solar_generation_100m_kwh": solar,
-                "wind_solar_generation_100m_kwh": None if wind is None or solar is None else wind + solar,
-                "thermal_generation_share": None if total in (None, 0) or thermal is None else thermal / total,
+                "wind_solar_generation_100m_kwh": None if wind is None or solar is None else display_number(wind + solar),
+                "thermal_generation_share": None if total in (None, 0) or thermal is None else display_number(thermal / total, 6),
                 "social_electricity_use_100m_kwh": demand,
                 "thermal_utilization_hours": number(old.get("thermal_utilization_hours")),
                 "raw_coal_power_10k_ton": number(old.get("raw_coal_power_10k_ton")),
@@ -67,23 +72,31 @@ def main() -> None:
     for row in rows:
         key = (str(row["province"]), int(row["year"]))
         if key in latest_demand:
-            row["social_electricity_use_100m_kwh"] = latest_demand[key]
+            row["social_electricity_use_100m_kwh"] = display_number(latest_demand[key])
             row["demand_source"] = "ChinaElectricPowerYearbook2025_Table3_1"
 
     for source in newest:
-        rows.append(
-            {
-                key: (number(value) if key not in {"province", "year", "generation_source", "demand_source"} else value)
-                for key, value in source.items()
-            }
-            | {
-                "year": 2024,
-                "thermal_utilization_hours": None,
-                "raw_coal_power_10k_ton": None,
-                "transmission_route_length": None,
-                "grid_investment": None,
-            }
-        )
+        total = display_number(number(source["total_generation_100m_kwh"]))
+        thermal = display_number(number(source["thermal_generation_100m_kwh"]))
+        wind = display_number(number(source["wind_generation_100m_kwh"]))
+        solar = display_number(number(source["solar_generation_100m_kwh"]))
+        rows.append({
+            "province": source["province"],
+            "year": 2024,
+            "total_generation_100m_kwh": total,
+            "thermal_generation_100m_kwh": thermal,
+            "wind_generation_100m_kwh": wind,
+            "solar_generation_100m_kwh": solar,
+            "wind_solar_generation_100m_kwh": None if wind is None or solar is None else display_number(wind + solar),
+            "thermal_generation_share": None if total in (None, 0) or thermal is None else display_number(thermal / total, 6),
+            "social_electricity_use_100m_kwh": display_number(number(source["social_electricity_use_100m_kwh"])),
+            "thermal_utilization_hours": None,
+            "raw_coal_power_10k_ton": None,
+            "transmission_route_length": None,
+            "grid_investment": None,
+            "generation_source": source["generation_source"],
+            "demand_source": source["demand_source"],
+        })
 
     rows.sort(key=lambda r: (str(r["province"]), int(r["year"])))
     fields = [

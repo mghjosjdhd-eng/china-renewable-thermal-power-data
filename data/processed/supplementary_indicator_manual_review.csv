@@ -1,0 +1,4 @@
+﻿province,year,variable,previous_value,value,flag,review_action
+安徽,2020,grid_investment,1461847.0,1461847.0,exact_adjacent_repeat,"Check original yearbook table, row and column alignment."
+广东,2020,grid_investment,5534692.0,5534692.0,exact_adjacent_repeat,"Check original yearbook table, row and column alignment."
+新疆,2020,raw_coal_power_10k_ton,5328.0,13565.0,yoy_change_at_least_100_percent,Check original yearbook table and unit; observed change=154.6%.

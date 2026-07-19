@@ -14,8 +14,9 @@
 
 - `processed/province_power_main_panel_2017_2024.csv`：用于基准分析的主面板。
 - `processed/province_power_main_panel_2017_2024_quality_check.csv`：主面板逐变量、逐年份缺失检查。
-- `processed/province_power_economic_panel_2017_2023.csv`：**当前可用于基准回归的面板**。在电力主变量基础上合并了地区生产总值、第二产业增加值、年末常住人口及其派生指标。
-- `processed/economic_controls_2017_2023.csv`：经济控制变量的独立数据表；单位见 `economic_controls_source_units.csv`。
+- `processed/province_power_official_economic_panel_2017_2023.csv`：**唯一推荐用于正式回归的面板**。经济控制变量逐年取自《中国统计年鉴》表 3-9 与分地区年末人口表；具体来源见 `official_economic_controls_provenance.csv`。
+- `processed/official_economic_controls_2017_2023.csv`：官方经济控制变量独立表；其逐年年鉴来源、表号与校验记录见同目录的 provenance、quality-check 与 audit 文件。
+- `processed/province_power_economic_panel_2017_2023.csv` 与 `economic_controls_2017_2023.csv`：历史编制版本，仅用于与官方系列的差异核对，**不得用于正式回归或论文结论**。详见 `processed/DEPRECATED_FILES.md`。
 - `processed/generation_panel_2016_2023.csv`：由《中国能源统计年鉴2024》提取的发电量核心系列。
 - `processed/power_yearbook_2025_2024_core.csv`：由《中国电力统计年鉴2025》补录的 2024 年核心变量。
 - `processed/power_yearbook_2025_social_electricity_use_2020_2024.csv`：由《中国电力统计年鉴2025》提取的 2020–2024 年全社会用电量。
@@ -23,4 +24,4 @@
 - `processed/power_yearbook_2021_2016_2020_long.csv`：每个变量保留来源表名与单位的长格式数据。
 - `processed/power_panel_2016_2020_quality_check.csv`：各变量按年份的缺失检查。
 
-变量口径与局限见 `data_dictionary.md`，提取与核验记录见 `data_quality_report.md`，初步趋势见 `preliminary_descriptive_findings.md`。
+变量口径与局限见 `data_dictionary.md`，提取与核验记录见 `data_quality_report.md`，完整性检查、跨年鉴重叠比对与来源清单见 `processed/` 下的 `data_integrity_*`、`cross_yearbook_overlap_comparison.csv` 与 `source_manifest.csv`；初步趋势见 `preliminary_descriptive_findings.md`。
