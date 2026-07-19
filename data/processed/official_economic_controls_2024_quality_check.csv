@@ -1,0 +1,7 @@
+﻿variable,year,expected_provinces,non_missing,missing,minimum,maximum,status
+gdp,2024,31,31,0,2764.9,141633.8,PASS
+secondary_industry_value_added,2024,31,31,0,1016.1,59180.1,PASS
+resident_population,2024,31,31,0,370.0,12780.0,PASS
+secondary_industry_share,2024,31,31,0,0.144991,0.440987,PASS
+gdp_per_resident,2024,31,31,0,5.290033,22.832387,PASS
+province_year_key,2024,31,31,0,,,PASS

@@ -1,0 +1,3 @@
+﻿year,province_count,source_scope,total_generation_100m_kwh_sum,total_generation_100m_kwh_non_missing,thermal_generation_100m_kwh_sum,thermal_generation_100m_kwh_non_missing,wind_generation_100m_kwh_sum,wind_generation_100m_kwh_non_missing,solar_generation_100m_kwh_sum,solar_generation_100m_kwh_non_missing,wind_solar_generation_100m_kwh_sum,wind_solar_generation_100m_kwh_non_missing,social_electricity_use_100m_kwh_sum,social_electricity_use_100m_kwh_non_missing
+2023,31,"China Electric Power Yearbook 2025, 2023-2024",94566.0,31,62657.41,31,8857.02,31,5835.22,31,14692.24,31,92238.0,31
+2024,31,"China Electric Power Yearbook 2025, 2023-2024",100868.0,31,63742.65,31,9967.79,31,8387.21,31,18355.0,31,98540.0,31
