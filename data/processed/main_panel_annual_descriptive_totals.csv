@@ -1,0 +1,9 @@
+﻿year,province_count,total_generation_100m_kwh_sum,total_generation_100m_kwh_non_missing,thermal_generation_100m_kwh_sum,thermal_generation_100m_kwh_non_missing,wind_generation_100m_kwh_sum,wind_generation_100m_kwh_non_missing,solar_generation_100m_kwh_sum,solar_generation_100m_kwh_non_missing,wind_solar_generation_100m_kwh_sum,wind_solar_generation_100m_kwh_non_missing,social_electricity_use_100m_kwh_sum,social_electricity_use_100m_kwh_non_missing
+2017,31,66045.0,31,47545.97,31,2972.3,30,1063.4,31,4030.94,30,63627.0,31
+2018,31,71660.0,31,50963.19,31,3659.71,31,1775.19,31,5434.9,31,69001.0,31
+2019,31,75036.0,31,52201.49,31,4060.31,31,2244.29,31,6304.6,31,72484.0,31
+2020,31,77790.0,31,53302.48,31,4664.74,31,2608.57,31,7273.31,31,75214.0,31
+2021,31,85342.0,31,58058.68,31,6561.01,31,3257.57,31,9818.58,31,83316.0,31
+2022,31,88489.0,31,58887.98,31,7626.72,31,4272.75,31,11899.47,31,86371.0,31
+2023,31,94566.0,31,62657.41,31,8858.67,31,5841.46,31,14700.13,31,92238.0,31
+2024,31,100868.0,31,63742.65,31,9967.79,31,8387.21,31,18355.0,31,98540.0,31

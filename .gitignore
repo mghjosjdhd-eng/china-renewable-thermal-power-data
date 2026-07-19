@@ -1,0 +1,16 @@
+# Copyrighted and local-source materials are intentionally excluded.
+*.pdf
+*.caj
+*.zip
+*.rar
+*.7z
+
+# Local temporary and inspection output.
+tmp/
+sources/
+node_modules/
+*.inspect.ndjson
+
+# Operating-system / editor files.
+Thumbs.db
+.DS_Store
