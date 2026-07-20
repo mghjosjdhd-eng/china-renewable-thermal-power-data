@@ -1,7 +1,7 @@
 ﻿yearbook_name,publication_year,data_years,table_number,table_title,unit,source_page_or_sheet,extraction_script,adoption_note,raw_file_published
 中国能源统计年鉴,2024,2016-2023,3-10; 3-12; 3-13,地区发电量、火力发电量、风力和太阳能发电量,亿千瓦时,"Excel tables 3-10, 3-12, 3-13",extract_energy_yearbook_2024.ps1,2017-2023 generation series,No; copyright-protected local source
 中国电力统计年鉴,2021,2016-2020,2-59; 2-72; 3-1; 3-24; 4-22,火电利用小时、发电耗煤、全社会用电量、输电线路与电网投资,See original tables,Excel source tables,extract_power_yearbook_2021.ps1,Supplementary variables; demand series superseded for 2020,No; copyright-protected local source
-中国电力统计年鉴,2025,2020-2024,2-11; 2-13; 2-14; 2-15; 3-1,2024 generation and 2020-2024 social electricity use,亿千瓦时,PDF tables; see extraction script,extract_power_yearbook_2025_core.py,2024 generation and later-vintage electricity-use series,No; copyright-protected local source
+中国电力统计年鉴,2025,2020-2024,2-11; 2-13; 2-14; 2-15; 3-1,分地区发电量（合计/火电/风电/太阳能）与分地区全社会用电量,亿千瓦时,"PDF pages 39;41;42;43;85; printed pages 31;33;34;35;77",extract_power_yearbook_2025_2023_2024.py,2017-2023长期趋势与2023-2024同来源变化分开使用；2024也用于候选扩展面板,No; copyright-protected local source
 中国统计年鉴,2018,2017,3-9,地区生产总值,亿元,中文/3 国民经济核算/3-9_地区生产总值(2017年).xlsx,build_official_economic_controls.py,Official annual economic controls,No; copyright-protected local source
 中国统计年鉴,2018,2017,2-6,分地区年末人口数,万人,中文/2 人口/2-6_分地区年末人口数.xlsx,build_official_economic_controls.py,Official annual economic controls,No; copyright-protected local source
 中国统计年鉴,2019,2018,3-9,地区生产总值,亿元,中文/3 国民经济核算/3-9_地区生产总值(2018年).xlsx,build_official_economic_controls.py,Official annual economic controls,No; copyright-protected local source
@@ -16,3 +16,5 @@
 中国统计年鉴,2023,2022,2-5,分地区年末人口数,万人,中文版/2 人口/2-5_分地区年末人口数.xls,build_official_economic_controls.py,Official annual economic controls,No; copyright-protected local source
 中国统计年鉴,2024,2023,3-9,地区生产总值,亿元,中文/3、国民经济核算/3-9_地区生产总值(2023年).xlsx,build_official_economic_controls.py,Official annual economic controls,No; copyright-protected local source
 中国统计年鉴,2024,2023,2-5,分地区年末人口数,万人,中文/2、人　口/2-5_分地区年末人口数.xlsx,build_official_economic_controls.py,Official annual economic controls,No; copyright-protected local source
+中国统计年鉴,2025,2024,3-9,地区生产总值（2024年）,亿元,"Excel ZIP member: 3-9 地区生产总值(2024年).xlsx; sheet 0309",extract_statistical_yearbook_2025_controls.py,2024 GDP and secondary-industry value added for candidate extension panel,No; copyright-protected local source
+中国统计年鉴,2025,2024,2-5,分地区年末人口数,万人,Excel ZIP member: 2-5 分地区年末人口数.xlsx; sheet 0205,extract_statistical_yearbook_2025_controls.py,2024 year-end resident population for candidate extension panel,No; copyright-protected local source

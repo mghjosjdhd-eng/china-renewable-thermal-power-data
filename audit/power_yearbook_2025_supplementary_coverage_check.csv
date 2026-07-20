@@ -1,0 +1,16 @@
+﻿variable,year,rows,nonmissing,missing,nonpositive,max_label_value_y_gap
+thermal_utilization_hours,2020,31,31,0,0,7.96
+thermal_utilization_hours,2021,31,31,0,0,7.96
+thermal_utilization_hours,2022,31,31,0,0,8.02
+thermal_utilization_hours,2023,31,31,0,0,7.77
+thermal_utilization_hours,2024,31,31,0,0,7.67
+transmission_route_length,2020,31,31,0,0,7.28
+transmission_route_length,2021,31,31,0,0,6.85
+transmission_route_length,2022,31,31,0,0,6.68
+transmission_route_length,2023,31,31,0,0,6.64
+transmission_route_length,2024,31,31,0,0,5.26
+grid_investment,2020,31,29,2,0,1.24
+grid_investment,2021,31,29,2,0,2.59
+grid_investment,2022,31,29,2,0,2.84
+grid_investment,2023,31,29,2,0,2.84
+grid_investment,2024,31,29,2,0,2.88

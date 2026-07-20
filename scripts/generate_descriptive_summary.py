@@ -1,4 +1,10 @@
-"""Generate non-causal descriptive tables for the assembled main panel."""
+"""Generate source-separated, non-causal descriptive tables.
+
+The Energy Statistical Yearbook long trend ends in 2023.  The latest
+2023--2024 comparison is calculated only from the two columns of the China
+Electric Power Yearbook 2025.  The script intentionally does not calculate a
+mixed-source 2023--2024 change.
+"""
 
 from __future__ import annotations
 
@@ -8,8 +14,9 @@ from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(os.environ["PROJECT_ROOT"])
-INPUT = ROOT / "data" / "processed" / "province_power_main_panel_2017_2024.csv"
 OUT = ROOT / "data" / "processed"
+LONG_TREND = OUT / "province_power_long_trend_2017_2023.csv"
+SAME_SOURCE = OUT / "province_power_same_source_2023_2024.csv"
 
 
 def f(value: str) -> float | None:
@@ -23,27 +30,39 @@ def write(path: Path, rows: list[dict[str, object]]) -> None:
         writer.writerows(rows)
 
 
-def main() -> None:
-    with INPUT.open(encoding="utf-8-sig", newline="") as handle:
-        panel = list(csv.DictReader(handle))
+POWER_COLUMNS = [
+    "total_generation_100m_kwh", "thermal_generation_100m_kwh",
+    "wind_generation_100m_kwh", "solar_generation_100m_kwh",
+    "wind_solar_generation_100m_kwh", "social_electricity_use_100m_kwh",
+]
 
+
+def annual_totals(panel: list[dict[str, str]], source_scope: str) -> list[dict[str, object]]:
     annual: list[dict[str, object]] = []
     for year in sorted({int(r["year"]) for r in panel}):
         subset = [r for r in panel if int(r["year"]) == year]
-        output: dict[str, object] = {"year": year, "province_count": len(subset)}
-        for column in [
-            "total_generation_100m_kwh", "thermal_generation_100m_kwh",
-            "wind_generation_100m_kwh", "solar_generation_100m_kwh",
-            "wind_solar_generation_100m_kwh", "social_electricity_use_100m_kwh",
-        ]:
+        output: dict[str, object] = {
+            "year": year, "province_count": len(subset), "source_scope": source_scope,
+        }
+        for column in POWER_COLUMNS:
             values = [f(r[column]) for r in subset if f(r[column]) is not None]
             output[f"{column}_sum"] = round(sum(values), 2)
             output[f"{column}_non_missing"] = len(values)
         annual.append(output)
-    write(OUT / "main_panel_annual_descriptive_totals.csv", annual)
+    return annual
+
+
+def main() -> None:
+    with LONG_TREND.open(encoding="utf-8-sig", newline="") as handle:
+        long_trend = list(csv.DictReader(handle))
+    with SAME_SOURCE.open(encoding="utf-8-sig", newline="") as handle:
+        same_source = list(csv.DictReader(handle))
+
+    write(OUT / "long_trend_annual_descriptive_totals_2017_2023.csv", annual_totals(long_trend, "China Energy Statistical Yearbook 2024, 2017-2023"))
+    write(OUT / "same_source_annual_descriptive_totals_2023_2024.csv", annual_totals(same_source, "China Electric Power Yearbook 2025, 2023-2024"))
 
     by_province: dict[str, list[dict[str, str]]] = defaultdict(list)
-    for row in panel:
+    for row in same_source:
         by_province[row["province"]].append(row)
 
     changes: list[dict[str, object]] = []
@@ -76,15 +95,22 @@ def main() -> None:
                     "descriptive_pattern": pattern,
                 }
             )
-    write(OUT / "province_annual_wind_solar_thermal_changes_2018_2024.csv", changes)
+    write(OUT / "province_same_source_wind_solar_thermal_changes_2024.csv", changes)
 
     pattern_summary: list[dict[str, object]] = []
-    for year in range(2018, 2025):
+    for year in sorted({r["year"] for r in changes}):
         subset = [r for r in changes if r["year"] == year]
         for pattern in ["wind_solar_up_thermal_down", "wind_solar_up_thermal_up", "other"]:
             pattern_summary.append({"year": year, "descriptive_pattern": pattern, "province_year_count": sum(r["descriptive_pattern"] == pattern for r in subset)})
-    write(OUT / "wind_solar_thermal_change_pattern_summary.csv", pattern_summary)
-    print("Created descriptive tables in", OUT)
+    write(OUT / "same_source_wind_solar_thermal_change_pattern_summary_2024.csv", pattern_summary)
+    (OUT / "descriptive_source_note.md").write_text(
+        "# 描述性统计的来源边界\n\n"
+        "- `long_trend_annual_descriptive_totals_2017_2023.csv` 仅用于2017—2023长期趋势，来源为《中国能源统计年鉴2024》。\n"
+        "- `same_source_annual_descriptive_totals_2023_2024.csv` 与同目录的2024变化文件仅用于2023—2024同来源变化，来源为《中国电力统计年鉴2025》。\n"
+        "- 本脚本不生成将两个来源拼接后的2023—2024同比。旧描述性输出保留作历史记录，不再作为正式分析输入。\n",
+        encoding="utf-8",
+    )
+    print("Created source-separated descriptive tables in", OUT)
 
 
 if __name__ == "__main__":

@@ -9,6 +9,8 @@
 tmp/
 sources/
 node_modules/
+__pycache__/
+*.pyc
 *.inspect.ndjson
 
 # Operating-system / editor files.
